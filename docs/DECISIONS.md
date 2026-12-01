@@ -37,7 +37,7 @@ Do not mark a decision `ACCEPTED` merely because it appears in a plan. Confirm t
 | AVF-ADR-006 | Initial publishing platform | Start with YouTube Shorts; consider other platforms after the initial workflow is reliable | `ACCEPTED` |
 | AVF-ADR-007 | Publishing approval | Require human review before publishing during early development | `ACCEPTED` |
 | AVF-ADR-008 | Active media storage | Keep active working media in the Ubuntu project workspace | `ACCEPTED` |
-| AVF-ADR-009 | Content tracking tool | Google Sheets is one candidate; final tool is not selected | `ON_HOLD` |
+| AVF-ADR-009 | Content tracking tool | Use Google Sheets as the initial content tracker for the prototype | `ACCEPTED` |
 | AVF-ADR-010 | AI and media providers | Research, language model, image, and text-to-speech providers are not selected | `ON_HOLD` |
 | AVF-ADR-011 | n8n-to-FFmpeg integration | Verify Execute Command availability and security constraints; otherwise evaluate a restricted local Node.js service | `ON_HOLD` |
 | AVF-ADR-012 | Git remote hosting | Use local Git as the baseline; choose a private remote host later if desired | `ON_HOLD` |
@@ -106,11 +106,24 @@ Do not mark a decision `ACCEPTED` merely because it appears in a plan. Confirm t
 - **Reason:** Local processing avoids unnecessary uploads and recurring cloud-storage costs.
 - **Consequences:** Keep large media files out of Git. Back up important source code and documentation separately.
 
+### AVF-ADR-009 — Initial content tracking tool
+
+- **Status:** `ACCEPTED`
+- **Date:** 2026-12-02
+- **Context:** The project needs a simple, accessible tracker for submitted educational video ideas and their production status.
+- **Options considered:**
+  1. Google Sheets
+  2. n8n Data Tables
+  3. Local CSV file
+- **Decision:** Use Google Sheets as the initial content tracker for the prototype.
+- **Reason:** Google Sheets provides a convenient interface for viewing, editing, and organizing content records while allowing n8n to automate record creation and updates.
+- **Consequences:** The initial n8n intake workflow will integrate with Google Sheets. Google authentication and duplicate-handling behavior must be configured and tested. Reconsider the storage approach if reliability, scale, or maintenance requirements justify migration.
+- **Revisit when:** The tracker becomes difficult to maintain, automation reliability is insufficient, or the project's data requirements outgrow the spreadsheet approach.
+
 ## 5. Open Decisions to Resolve
 
 | ID | Question | Information needed before deciding |
 |---|---|---|
-| AVF-ADR-009 | Which content tracker should be used? | Compare setup effort, cost, reliability, automation support, and future migration |
 | AVF-ADR-010 | Which AI providers should be used? | Compare output quality, factual reliability, licensing, API cost, and rate limits |
 | AVF-ADR-011 | How should n8n invoke FFmpeg? | Inspect installed n8n version and available nodes; verify security restrictions; test a controlled approach |
 | AVF-ADR-012 | Where should the Git remote live? | Decide whether private off-device backup is wanted and compare provider options |
